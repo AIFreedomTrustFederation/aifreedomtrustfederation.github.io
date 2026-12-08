@@ -69,3 +69,31 @@ The Living Spectrum, Green Zone, Eternal Breath, awakening of imagination, parad
 Repository application (proposed): Keep the root portal a truthful router. Link reviewed canonical public doctrine and Vision only after adoption and publication authorization; do not expose private projects, change redirects or claim operational capabilities.
 
 Before implementation, inspect existing contracts and reuse their owners; distinguish proposed, adopted, implemented, verified and operational states. Do not create duplicate engines, fake operational evidence, or bypass independent acceptance or protected integration. Reconcile references to the reviewed canonical version before adoption.
+
+## V43 human-approval reconciliation (documentation only)
+
+Status: 2026-12-08 reconciliation against ledger #82 and live PR head 7c9f462d7cdce2f2fc1e6297bd8036f28a39c64d. Documentation only: this adds the classification below and changes no code, behavior, permissions, rulesets, required checks, release hold, consent, privacy, attribution, licensing or opt-out. The PR stays a draft and is not merged. No production activation or independent acceptance is claimed.
+
+### Findings (policy instances)
+
+| File:lines | Gate / finding | Class | Disposition |
+|---|---|---|---|
+| `AGENTS.md:16-21` | Exposing a project/route not already public; removing or redirecting an established public route; changing doctrine/governance/security/financial/health/legal claims; changing deployment or domain configuration. | A2/A3 | Retained. Route/domain and governance-claim changes are sensitive; ordinary content updates are A0/A1. |
+| `AGENTS.md:33` | Validation gate plus rendered-page inspection at desktop/mobile widths before declaring visible page changes ready. | A1 | Retained. Verification, not a substantive human authorization. |
+| `README.md:113` | PR promotion after exact-head checks, required reviews, mergeability and preservation gates; merge is not deployment authorization. | A0/A1 | Retained. Routine engineering verification. |
+
+Class key: A0 routine engineering, automated verification sufficient; A1 routine engineering with review/tests but no substantive human authorization; A2 sensitive, requiring explicit standing authorization, independent verification and predefined limits; A3 sovereign, covering constitutional change, new financial authority, expanded agent privileges, private-information disclosure without consent, destructive canonical operations and binding legal commitments.
+
+### Scope
+
+1 file with approval-language hits; 2 policy instances classified. Human-approval mentions outside the policy files are prose, creative, UI or data-schema notes, not approval gates. The full machine-readable inventory (506 lines / 306 files) is in the V43 scratch ledger; this section records the policy instances that govern the repository.
+
+### Preserved
+
+- Root portal remains a truthful router; no private endpoints, routes or project capability claims.
+- No release hold weakened; no domain/deployment configuration changed by this documentation-only PR.
+
+### Non-claims
+
+- No merge, no deploy, no production change, no ruleset or required-check change, and no independent acceptance.
+- This commit is documentation-only; it does not enact runtime policy, grant authority or publish/deploy anything.
