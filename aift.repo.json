@@ -3,12 +3,13 @@
   "name": "aifreedomtrustfederation.github.io",
   "layer": "portal-index",
   "role": "root GitHub Pages landing map and public router for federation project surfaces",
-  "workspacePath": "/data/data/com.termux/files/home/AIFT/aifreedomtrustfederation.github.io",
+  "workspacePath": "${AIFT_WORKSPACE}/aifreedomtrustfederation.github.io",
   "federation": {
     "workspace": "AIFT",
-    "controlPlane": "/data/data/com.termux/files/home/AIFT/aift-os.sh",
-    "manifest": "/data/data/com.termux/files/home/AIFT/manifests/workspace.json",
-    "missionPortal": "www.aifreedomtrust.com"
+    "controlPlane": "${AIFT_WORKSPACE}/aift-os.sh",
+    "manifest": "${AIFT_WORKSPACE}/manifests/workspace.json",
+    "missionPortal": "www.aifreedomtrust.com",
+    "workspaceDefault": "$HOME/AIFT"
   },
   "commands": {
     "status": "git status --short",
@@ -21,5 +22,77 @@
     "sovereignByDefault": true,
     "aiBehindProviderInterfaces": true,
     "routeToProjectSourceOfTruth": true
+  },
+  "module": {
+    "id": "federation:module:aift.pages-router",
+    "kind": "public-router",
+    "revision": {
+      "binding": "exact-git-head",
+      "recordedBy": "AIFT-OS registry observed_head; acceptance receipts name the exact head they tested"
+    },
+    "provides": [
+      "federation:capability:aift.pages-router.routes"
+    ],
+    "requires": [],
+    "dependencies": {
+      "native": [],
+      "external": [
+        {
+          "name": "GitHub Actions",
+          "kind": "ci",
+          "purpose": "hosted verification; the same gates run locally",
+          "required": false
+        },
+        {
+          "name": "GitHub Pages",
+          "kind": "hosting",
+          "purpose": "publication",
+          "required": true
+        }
+      ]
+    },
+    "lifecycle": {
+      "verify": ".aift/commands/verify.sh"
+    },
+    "resources": {
+      "runtimes": [
+        {
+          "name": "python3",
+          "version": ">=3.11"
+        },
+        {
+          "name": "bash",
+          "version": ">=4"
+        }
+      ],
+      "network": "none",
+      "secrets": [],
+      "permissions": []
+    },
+    "offline": {
+      "operable": "full",
+      "detail": "Route verification is local; publication needs GitHub Pages."
+    },
+    "recovery": {
+      "source": "Re-clone the default branch from GitHub or any federation git mirror; all source is in git.",
+      "verifyAfterRestore": "lifecycle.verify"
+    },
+    "acceptance": {
+      "gates": [
+        {
+          "id": "verify",
+          "command": "lifecycle.verify",
+          "kind": "executable"
+        }
+      ],
+      "ledger": "AIFT-OS:registry/acceptance-baseline.json",
+      "classification": [
+        "verified",
+        "partial",
+        "failed",
+        "unverified"
+      ]
+    },
+    "visibility": "public"
   }
 }
